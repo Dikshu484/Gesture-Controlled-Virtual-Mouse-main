@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Digbodh Login</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: 'Segoe UI', sans-serif;
+    }
+
+    body {
+      background: #f9fafb;
+      margin: 0;
+    }
+
+    /* === NAVBAR === */
+    .navbar {
+      background-color: white;
+      padding: 1rem 2rem;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .nav-title {
+      font-weight: bold;
+      font-size: 1.2rem;
+      .logo {
+  display: flex;
+  align-items: center;
+  font-size: 1.5rem;
+  font-weight: bold;
+  gap: 0.5rem;
+}
+    }
+
+    .nav-actions a {
+      text-decoration: none;
+      margin-left: 1rem;
+      padding: 0.5rem 1rem;
+      border-radius: 6px;
+      font-weight: 500;
+    }
+
+    .nav-actions .login {
+      border: 1px solid #ddd;
+      color: #333;
+    }
+
+    .nav-actions .signup {
+      background-color: #000;
+      color: white;
+    }
+
+    /* === LOGIN CARD === */
+    .container {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: calc(100vh - 80px); /* minus navbar height */
+    }
+
+    .login-container {
+      background: white;
+      padding: 2rem;
+      border-radius: 12px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+      width: 100%;
+      max-width: 400px;
+    }
+
+    h2 {
+      text-align: center;
+      font-size: 1.8rem;
+      margin-bottom: 1rem;
+      font-weight: bold;
+    }
+
+    .form-group {
+      margin-bottom: 1.2rem;
+    }
+
+    label {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 0.3rem;
+    }
+
+    input[type="text"],
+    input[type="password"] {
+      width: 100%;
+      padding: 0.7rem;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+      font-size: 1rem;
+    }
+
+    .login-btn {
+      width: 100%;
+      padding: 0.75rem;
+      background-color: #000;
+      color: white;
+      font-size: 1rem;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: bold;
+      margin-top: 0.5rem;
+    }
+
+    .login-btn:hover {
+      background-color: #333;
+    }
+
+    .text-center {
+      text-align: center;
+      margin-top: 1rem;
+    }
+
+    .link {
+      color: #2563eb;
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    .demo-info {
+      font-size: 0.9rem;
+      text-align: center;
+      margin-top: 1rem;
+      color: #555;
+    }
+
+    .demo-info b {
+      color: #000;
+    }
+
+    .forgot-password {
+      text-align: right;
+      font-size: 0.9rem;
+      margin-top: -0.5rem;
+      margin-bottom: 0.8rem;
+    }
+
+    .forgot-password a {
+      color: #2563eb;
+      text-decoration: none;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <div class="navbar">
+    <div class="nav-title">Digbodh</div>
+    <div class="nav-actions">
+      <a href="#" class="login">Log in</a>
+      <a href="#" class="signup">Sign up</a>
+    </div>
+  </div>
+
+  <!-- LOGIN FORM -->
+  <div class="container">
+    <div class="login-container">
+      <h2>Welcome Back</h2>
+      <p style="text-align: center; margin-bottom: 1.5rem;">Enter your credentials to access your account</p>
+
+      <form id="loginForm">
+        <div class="form-group">
+          <label for="username">Username</label>
+          <input type="text" id="username" placeholder="Enter your username" required />
+        </div>
+
+        <div class="form-group">
+          <label for="password">Password</label>
+          <input type="password" id="password" placeholder="Enter your password" required />
+          <div class="forgot-password">
+            <a href="#">Forgot Password?</a>
+          </div>
+        </div>
+
+        <button type="submit" class="login-btn">→ Login</button>
+      </form>
+
+      <div class="demo-info">
+        Use these credentials to try the platform:<br />
+        <b>Username: 2203102</b> | <b>Password: 2203102</b>
+      </div>
+
+      <div class="text-center">
+        Don't have an account? <a href="#" class="link">Sign up</a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    document.getElementById("loginForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+
+      const username = document.getElementById("username").value;
+      const password = document.getElementById("password").value;
+
+      if (username === "2203102" && password === "2203102") {
+        alert("Login successful! ✅");
+        // Redirect or do something else
+      } else {
+        alert("Invalid username or password ❌");
+      }
+    });
+  </script>
+</body>
+</html>

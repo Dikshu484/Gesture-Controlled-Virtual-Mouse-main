@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Create New Thread</title>
+  <style>
+    /* Reset and base styles */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background-color: #f5f5f5;
+      color: #333;
+      line-height: 1.6;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+
+    /* Breadcrumb */
+    .breadcrumb {
+      margin-bottom: 20px;
+    }
+
+    .back-button {
+      display: flex;
+      align-items: center;
+      text-decoration: none;
+      color: #555;
+      font-size: 14px;
+    }
+
+    .back-button:hover {
+      color: #000;
+    }
+
+    .arrow-left {
+      margin-right: 5px;
+    }
+
+    /* Card */
+    .card {
+      background-color: white;
+      border-radius: 8px;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+      overflow: hidden;
+    }
+
+    .card-header {
+      padding: 20px;
+      border-bottom: 1px solid #e9ecef;
+    }
+
+    .card-title {
+      font-size: 24px;
+      font-weight: 600;
+    }
+
+    .card-content {
+      padding: 20px;
+    }
+
+    /* Form Group */
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    label {
+      display: block;
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    input[type="text"],
+    textarea {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid #ced4da;
+      border-radius: 4px;
+      font-size: 14px;
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 100px;
+    }
+
+    /* Image Upload */
+    .image-preview {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .image-preview img {
+      width: 100%;
+      height: 150px;
+      object-fit: cover;
+      border-radius: 4px;
+    }
+
+    .upload-container {
+      border: 2px dashed #ced4da;
+      border-radius: 8px;
+      padding: 20px;
+      text-align: center;
+      background-color: #f8f9fa;
+      cursor: pointer;
+    }
+
+    .upload-box {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .upload-icon {
+      font-size: 24px;
+    }
+
+    .upload-text {
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .upload-subtext {
+      font-size: 12px;
+      color: #6c757d;
+    }
+
+    .upload-button {
+      background-color: #0d6efd;
+      color: white;
+      border: none;
+      border-radius: 4px;
+      padding: 8px 16px;
+      cursor: pointer;
+      font-size: 14px;
+    }
+
+    .upload-button:hover {
+      background-color: #0b5ed7;
+    }
+
+    /* Poll Section */
+    .poll-toggle {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+
+    .poll-icon {
+      margin-right: 5px;
+    }
+
+    .poll-section {
+      border: 1px solid #e9ecef;
+      border-radius: 8px;
+      padding: 20px;
+      background-color: #f8f9fa;
+    }
+
+    .poll-options {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .poll-option {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .add-option-button {
+      background-color: #0d6efd;
+      color: white;
+      border: none;
+      border-radius: 4px;
+      padding: 8px 16px;
+      cursor: pointer;
+      font-size: 14px;
+      margin-top: 10px;
+    }
+
+    .add-option-button:hover {
+      background-color: #0b5ed7;
+    }
+
+    .poll-settings {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 20px;
+    }
+
+    .setting {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    /* Form Actions */
+    .form-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+    }
+
+    .cancel-button {
+      background-color: #6c757d;
+      color: white;
+      border: none;
+      border-radius: 4px;
+      padding: 8px 16px;
+      cursor: pointer;
+      font-size: 14px;
+      text-decoration: none;
+    }
+
+    .cancel-button:hover {
+      background-color: #5a6268;
+    }
+
+    .submit-button {
+      background-color: #0d6efd;
+      color: white;
+      border: none;
+      border-radius: 4px;
+      padding: 8px 16px;
+      cursor: pointer;
+      font-size: 14px;
+    }
+
+    .submit-button:hover {
+      background-color: #0b5ed7;
+    }
+
+    /* Utility Classes */
+    .hidden {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <div class="flex flex-col gap-6 max-w-3xl mx-auto">
+      <!-- Breadcrumb -->
+      <div class="breadcrumb">
+        <a href="/" class="back-button">
+          <span class="arrow-left">←</span>
+          Back to forums
+        </a>
+      </div>
+
+      <!-- Card -->
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">Create New Thread</h2>
+        </div>
+        <div class="card-content">
+          <form class="space-y-6">
+            <!-- Thread Title -->
+            <div class="form-group">
+              <label for="title">Thread Title</label>
+              <input type="text" id="title" placeholder="Enter a descriptive title for your thread" />
+            </div>
+
+            <!-- Content -->
+            <div class="form-group">
+              <label for="content">Content</label>
+              <textarea id="content" placeholder="Write your thread content here..." class="min-h-40"></textarea>
+            </div>
+
+            <!-- Image Upload -->
+            <div class="form-group">
+              <label>Attach Images</label>
+              <div id="image-preview" class="image-preview"></div>
+              <div class="upload-container">
+                <div class="upload-box">
+                  <span class="upload-icon">📤</span>
+                  <p class="upload-text">Drag and drop image files or click to browse</p>
+                  <p class="upload-subtext">Supported formats: JPG, PNG, GIF (Max 5MB)</p>
+                  <input type="file" id="thread-images" accept="image/*" multiple class="hidden" />
+                  <button id="upload-button" class="upload-button">Select Files</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Poll Section -->
+            <div class="form-group">
+              <div class="poll-toggle">
+                <label for="include-poll">
+                  <span class="poll-icon">📊</span>
+                  Include a Poll
+                </label>
+                <input type="checkbox" id="include-poll" />
+              </div>
+
+              <div id="poll-section" class="poll-section hidden">
+                <div class="poll-content">
+                  <!-- Poll Question -->
+                  <div class="form-group">
+                    <label for="poll-question">Poll Question</label>
+                    <input type="text" id="poll-question" placeholder="Ask a question for your poll" />
+                  </div>
+
+                  <!-- Poll Options -->
+                  <div class="form-group">
+                    <label>Poll Options</label>
+                    <div id="poll-options" class="poll-options">
+                      <div class="poll-option">
+                        <input type="text" placeholder="Option 1" />
+                      </div>
+                      <div class="poll-option">
+                        <input type="text" placeholder="Option 2" />
+                      </div>
+                    </div>
+                    <button id="add-option" class="add-option-button">Add Option</button>
+                  </div>
+
+                  <!-- Poll Settings -->
+                  <div class="poll-settings">
+                    <div class="setting">
+                      <span>Allow multiple choices</span>
+                      <input type="checkbox" id="multiple-choices" />
+                    </div>
+                    <div class="setting">
+                      <span>Hide results until voting</span>
+                      <input type="checkbox" id="hide-results" />
+                    </div>
+                    <div class="setting">
+                      <span>Close poll after 7 days</span>
+                      <input type="checkbox" id="auto-close" checked />
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Form Actions -->
+            <div class="form-actions">
+              <a href="/" class="cancel-button">Cancel</a>
+              <button type="submit" class="submit-button">Create Thread</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    // Image Upload Functionality
+    const imageInput = document.getElementById("thread-images");
+    const imagePreview = document.getElementById("image-preview");
+    const uploadButton = document.getElementById("upload-button");
+
+    imageInput.addEventListener("change", (event) => {
+      const files = event.target.files;
+      if (!files) return;
+
+      imagePreview.innerHTML = ""; // Clear previous previews
+
+      Array.from(files).forEach((file) => {
+        const reader = new FileReader();
+        reader.onload = (e) => {
+          if (e.target?.result) {
+            const img = document.createElement("img");
+            img.src = e.target.result;
+            img.classList.add("preview-image");
+            imagePreview.appendChild(img);
+          }
+        };
+        reader.readAsDataURL(file);
+      });
+    });
+
+    uploadButton.addEventListener("click", () => {
+      imageInput.click();
+    });
+
+    // Poll Functionality
+    const includePoll = document.getElementById("include-poll");
+    const pollSection = document.getElementById("poll-section");
+    const pollOptions = document.getElementById("poll-options");
+    const addOptionButton = document.getElementById("add-option");
+
+    includePoll.addEventListener("change", () => {
+      pollSection.classList.toggle("hidden", !includePoll.checked);
+    });
+
+    addOptionButton.addEventListener("click", (e) => {
+      e.preventDefault();
+      if (pollOptions.children.length < 6) {
+        const newOption = document.createElement("div");
+        newOption.classList.add("poll-option");
+        newOption.innerHTML = `
+          <input type="text" placeholder="Option ${pollOptions.children.length + 1}" />
+          <button class="remove-option">−</button>
+        `;
+        pollOptions.appendChild(newOption);
+      }
+    });
+
+    pollOptions.addEventListener("click", (e) => {
+      if (e.target.classList.contains("remove-option")) {
+        if (pollOptions.children.length > 2) {
+          e.target.parentElement.remove();
+        }
+      }
+    });
+  </script>
+</body>
+</html>

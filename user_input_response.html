@@ -1,0 +1,856 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cybersecurity Forum Thread</title>
+    <style>
+        /* Reset and base styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f5f5f5;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Header styles */
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .back-button {
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+            color: #555;
+            font-size: 14px;
+        }
+
+        .back-button:hover {
+            color: #000;
+        }
+
+        .thread-title {
+            font-size: 24px;
+            margin-bottom: 10px;
+        }
+
+        .category-badge {
+            display: inline-block;
+            background-color: #e9ecef;
+            color: #495057;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 12px;
+            margin-bottom: 20px;
+        }
+
+        /* Thread layout */
+        .thread-container {
+            display: grid;
+            grid-template-columns: 1fr 3fr;
+            gap: 20px;
+        }
+
+        @media (max-width: 768px) {
+            .thread-container {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Author card */
+        .author-card {
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            padding: 20px;
+            text-align: center;
+        }
+
+        .avatar {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            margin: 0 auto 10px;
+            background-color: #e9ecef;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            font-weight: bold;
+            color: #6c757d;
+        }
+
+        .avatar img {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        .author-name {
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        .author-role {
+            display: inline-block;
+            background-color: #e9ecef;
+            padding: 2px 8px;
+            border-radius: 20px;
+            font-size: 12px;
+            margin-bottom: 10px;
+        }
+
+        .author-stats {
+            font-size: 14px;
+            color: #6c757d;
+        }
+
+        /* Thread content */
+        .thread-content {
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+
+        .thread-meta {
+            display: flex;
+            justify-content: space-between;
+            color: #6c757d;
+            font-size: 14px;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #e9ecef;
+        }
+
+        .thread-stats {
+            display: flex;
+            gap: 15px;
+        }
+
+        .thread-text {
+            margin-bottom: 20px;
+        }
+
+        .thread-text p {
+            margin-bottom: 15px;
+        }
+
+        .thread-text ul {
+            margin-left: 20px;
+            margin-bottom: 15px;
+        }
+
+        /* Thread images */
+        .thread-images {
+            margin: 20px 0;
+        }
+
+        .image-container {
+            border: 1px solid #e9ecef;
+            border-radius: 8px;
+            overflow: hidden;
+            margin-bottom: 10px;
+        }
+
+        .thread-image {
+            width: 100%;
+            max-height: 400px;
+            object-fit: contain;
+        }
+
+        /* Poll styles */
+        /* Poll Container Styles */
+.poll-container {
+    background-color: #f8f9fa;
+    border: 1px solid #dee2e6;
+    padding: 20px;
+    border-radius: 8px;
+    max-width: 600px;
+    margin: 20px auto;
+}
+
+/* Poll Title */
+.poll-title {
+    font-size: 18px;
+    font-weight: bold;
+    margin-bottom: 15px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+/* Poll Options */
+.poll-options {
+    margin-bottom: 20px;
+}
+
+.poll-option {
+    margin-bottom: 10px;
+}
+
+.poll-option-label {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+/* Poll Progress */
+.poll-progress {
+    background-color: #e9ecef;
+    border-radius: 4px;
+    height: 8px;
+    margin-top: 5px;
+}
+
+.poll-progress-bar {
+    height: 100%;
+    background-color: #007bff;
+    border-radius: 4px;
+}
+
+/* Poll Footer */
+.poll-footer {
+    display: flex;
+    justify-content: space-between;
+    font-size: 14px;
+    margin-top: 10px;
+}
+
+/* Poll Button */
+.poll-button {
+    background-color: #1e647d;
+    color: #fff;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    width: 100%;
+    margin-top: 15px;
+}
+
+.poll-button:disabled {
+    background-color: #ccc;
+    cursor: not-allowed;
+}
+
+/* Comment Button */
+.comment-button {
+    background-color: #f0f0f0;
+    padding: 8px 12px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.comment-button:hover {
+    background-color: #e9ecef;
+}
+
+        /* Comments section */
+        .comments-section {
+            margin-top: 30px;
+        }
+
+        .comments-title {
+            font-size: 20px;
+            margin-bottom: 15px;
+        }
+
+        .comment {
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            margin-bottom: 15px;
+            overflow: hidden;
+        }
+
+        .comment-container {
+            display: flex;
+        }
+
+        .comment-sidebar {
+            width: 200px;
+            padding: 15px;
+            background-color: #f8f9fa;
+            text-align: center;
+        }
+
+        .comment-avatar {
+            width: 50px;
+            height: 50px;
+            margin: 0 auto 10px;
+        }
+
+        .comment-content {
+            flex: 1;
+            padding: 15px;
+        }
+
+        .comment-meta {
+            display: flex;
+            justify-content: space-between;
+            color: #6c757d;
+            font-size: 14px;
+            margin-bottom: 10px;
+        }
+
+        .comment-text {
+            margin-bottom: 15px;
+        }
+
+        .comment-actions {
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .comment-button {
+            background: none;
+            border: none;
+            color: #6c757d;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            font-size: 14px;
+        }
+
+        .comment-button:hover {
+            color: #0d6efd;
+        }
+
+        .comment-button svg {
+            margin-right: 5px;
+        }
+
+        @media (max-width: 768px) {
+            .comment-sidebar {
+                display: none;
+            }
+
+            .comment-mobile-header {
+                display: flex;
+                align-items: center;
+                margin-bottom: 10px;
+            }
+
+            .comment-mobile-avatar {
+                width: 30px;
+                height: 30px;
+                margin-right: 10px;
+            }
+        }
+
+        /* Reply form */
+        .reply-form {
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            padding: 20px;
+            margin-top: 20px;
+        }
+
+        .reply-title {
+            font-size: 18px;
+            margin-bottom: 15px;
+        }
+
+        .reply-textarea {
+            width: 100%;
+            min-height: 150px;
+            padding: 10px;
+            border: 1px solid #ced4da;
+            border-radius: 4px;
+            margin-bottom: 15px;
+            resize: vertical;
+        }
+
+        .image-preview {
+            margin-bottom: 15px;
+            position: relative;
+        }
+
+        .preview-container {
+            border: 1px solid #e9ecef;
+            border-radius: 8px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .preview-image {
+            width: 100%;
+            max-height: 200px;
+            object-fit: contain;
+        }
+
+        .remove-image {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background-color: rgba(255, 255, 255, 0.8);
+            border: none;
+            border-radius: 50%;
+            width: 30px;
+            height: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+        }
+
+        .form-actions {
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .upload-button {
+            background: none;
+            border: 1px solid #ced4da;
+            border-radius: 4px;
+            padding: 8px;
+            cursor: pointer;
+        }
+
+        .upload-button:hover {
+            background-color: #f8f9fa;
+        }
+
+        .submit-button {
+            background-color: #0d6efd;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            padding: 8px 16px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        .submit-button:hover {
+            background-color: #0b5ed7;
+        }
+
+        /* Utility classes */
+        .hidden {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <a href="#" class="back-button">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-right: 5px;">
+                    <path d="m15 18-6-6 6-6"/>
+                </svg>
+                Back to forums
+            </a>
+        </div>
+
+        <h1 class="thread-title">How to protect against phishing attacks?</h1>
+        <div class="category-badge">Cybersecurity Basics</div>
+
+        <!-- Thread content -->
+        <div class="thread-container">
+            <!-- Author info -->
+            <div class="author-card">
+                <div class="avatar">
+                    <img src="user_icon.jpg" alt="Alex Johnson">
+                </div>
+                <h3 class="author-name">Amol Patil</h3>
+                <span class="author-role">Member</span>
+                <div class="author-stats">
+                    <p>Posts: 42</p>
+                    <p>Joined: Jan 2023</p>
+                </div>
+            </div>
+
+            <!-- Thread content -->
+            <div class="thread-content-container">
+                <div class="thread-content">
+                    <div class="thread-meta">
+                        <span>Posted on October 15, 2023</span>
+                        <div class="thread-stats">
+                            <span>
+                                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display: inline; margin-right: 3px;">
+                                    <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+                                </svg>
+                                24 replies
+                            </span>
+                            <span>
+                                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display: inline; margin-right: 3px;">
+                                    <path d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3zM7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3"/>
+                                </svg>
+                                18 likes
+                            </span>
+                        </div>
+                    </div>
+
+                    <div class="thread-text">
+                        <p>I recently received an email that looked like an official request to complete an employee survey. The email claimed it was from the HR department, asking me to answer a few questions and provided a link to a Google document. However, I noticed the sender's email address seemed suspicious and unrelated to my company, making me question its authenticity. I suspect hackers might be trying to gather sensitive information through this fake survey. </p>
+                        
+                        
+                    </div>
+
+                    <!-- Thread images -->
+                    <div class="thread-images">
+                        <div class="image-container">
+                            <img src="fake_email.png" alt="Example phishing email" class="thread-image">
+                        </div>
+                    </div>
+
+                    <!-- Poll -->
+                    <div class="poll-options">
+                        <!-- Option 1: Link is Fake -->
+                        <div class="poll-option" id="option-fake">
+                            <div class="poll-option-label">
+                                <label class="poll-option-text">
+                                    <input type="radio" name="poll-option" value="fake" class="poll-radio">
+                                    <span style="margin-left: 8px;">Email is Fake</span>
+                                </label>
+                                <span class="poll-option-percent" id="percent-fake">65%</span>
+                            </div>
+                            <div class="poll-progress">
+                                <div class="poll-progress-bar" id="progress-fake" style="width: 65%"></div>
+                            </div>
+                            <div class="poll-option-votes" id="votes-fake">65 votes</div>
+                        </div>
+            
+                        <!-- Option 2: Link is Not Fake -->
+                        <div class="poll-option" id="option-not-fake">
+                            <div class="poll-option-label">
+                                <label class="poll-option-text">
+                                    <input type="radio" name="poll-option" value="not-fake" class="poll-radio">
+                                    <span style="margin-left: 8px;">Email is Not Fake</span>
+                                </label>
+                                <span class="poll-option-percent" id="percent-not-fake">35%</span>
+                            </div>
+                            <div class="poll-progress">
+                                <div class="poll-progress-bar" id="progress-not-fake" style="width: 35%"></div>
+                            </div>
+                            <div class="poll-option-votes" id="votes-not-fake">35 votes</div>
+                        </div>
+                    </div>
+            
+                    <!-- Poll Footer -->
+                    <div class="poll-footer">
+                        <span>Total votes: <span id="total-votes">100</span></span>
+                        <span>Poll closes on April 10, 2025</span>
+                    </div>
+            
+                    <!-- Submit Button -->
+                    <button class="poll-button" id="vote-button" disabled>Submit Vote</button>
+            
+                    <div style="display: flex; justify-content: flex-end; margin-top: 15px;">
+                        <button class="comment-button" onclick="alert('Thank you for your feedback!')">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3zM7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3" />
+                            </svg>
+                            Like
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Comments section -->
+                <div class="comments-section">
+                    <h2 class="comments-title">Replies (3)</h2>
+
+                    <!-- Comment 1 -->
+                    <div class="comment">
+                        <div class="comment-container">
+                            <div class="comment-sidebar">
+                                <div class="avatar comment-avatar">
+                                    <img src="user_icon.pnj" alt="Samantha Lee">
+                                </div>
+                                <h4 class="author-name">Sujit Musale</h4>
+                                <span class="author-role">Cybersecurity Expert</span>
+                                <p class="author-stats">Posts: 156</p>
+                            </div>
+                            <div class="comment-content">
+                                <div class="comment-mobile-header">
+                                    <div class="avatar comment-mobile-avatar">
+                                        <img src="user_icon.pnj" alt="Samantha Lee">
+                                    </div>
+                                    <div>
+                                        <h4 class="author-name">Samantha Munde</h4>
+                                        <span class="author-role">Expert</span>
+                                    </div>
+                                </div>
+                                <div class="comment-meta">
+                                    <span>Posted on October 15, 2023</span>
+                                </div>
+                                <div class="comment-text">
+                                    
+                                    <p>I’ve seen similar emails before! They often look convincing, but the email address usually gives it away. It’s definitely a good idea to double-check the link before clicking on it. I once received a fake survey link that tried to steal my login credentials. Better to stay cautious!</p>
+                                </div>
+                                <div class="comment-actions">
+                                    <button class="comment-button">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+                                        </svg>
+                                        Reply
+                                    </button>
+                                    <button class="comment-button">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                            <path d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3zM7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3"/>
+                                        </svg>
+                                        Like (12)
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Comment 2 -->
+                    <div class="comment">
+                        <div class="comment-container">
+                            <div class="comment-sidebar">
+                                <div class="avatar comment-avatar">
+                                    <img src="user_icon.pnj" alt="Michael Chen">
+                                </div>
+                                <h4 class="author-name">Michael Chen</h4>
+                                <span class="author-role">Member</span>
+                                <p class="author-stats">Posts: 87</p>
+                            </div>
+                            <div class="comment-content">
+                                <div class="comment-mobile-header">
+                                    <div class="avatar comment-mobile-avatar">
+                                        <img src="user_icon.pnj" alt="Michael Chen">
+                                    </div>
+                                    <div>
+                                        <h4 class="author-name">Michael Chen</h4>
+                                        <span class="author-role">Member</span>
+                                    </div>
+                                </div>
+                                <div class="comment-meta">
+                                    <span>Posted on October 16, 2023</span>
+                                </div>
+                                <div class="comment-text">
+                                    <p>Yeah, that looks really suspicious. HR surveys are usually sent through official company channels, not random email addresses. I’d recommend reporting this to your IT department as well. They can investigate and block such phishing attempts.</p>
+                                </div>
+                                
+                                <div class="comment-actions">
+                                    <button class="comment-button">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+                                        </svg>
+                                        Reply
+                                    </button>
+                                    <button class="comment-button">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                            <path d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3zM7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3"/>
+                                        </svg>
+                                        Like (8)
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Comment 3 -->
+                    <div class="comment">
+                        <div class="comment-container">
+                            <div class="comment-sidebar">
+                                <div class="avatar comment-avatar">
+                                    <img src="user_icon.pnj" alt="David Park">
+                                </div>
+                                <h4 class="author-name">David Park</h4>
+                                <span class="author-role">Member</span>
+                                <p class="author-stats">Posts: 42</p>
+                            </div>
+                            <div class="comment-content">
+                                <div class="comment-mobile-header">
+                                    <div class="avatar comment-mobile-avatar">
+                                        <img src="user_icon.pnj" alt="David Park">
+                                    </div>
+                                    <div>
+                                        <h4 class="author-name">David Park</h4>
+                                        <span class="author-role">Member</span>
+                                    </div>
+                                </div>
+                                <div class="comment-meta">
+                                    <span>Posted on October 17, 2023</span>
+                                </div>
+                                <div class="comment-text">
+                                    <p>Good catch! These phishing emails are getting smarter by the day. I had a similar experience where the email looked authentic, but the link led to a fake login page. Analyzing the link first is a smart move. Let me know what you find!</p>
+                                </div>
+                                
+                                <div class="comment-actions">
+                                    <button class="comment-button">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+                                        </svg>
+                                        Reply
+                                    </button>
+                                    <button class="comment-button">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                            <path d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3zM7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3"/>
+                                        </svg>
+                                        Like (15)
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                   <!-- Reply form -->
+    <div class="reply-form">
+        <h3 class="reply-title">Post a Reply</h3>
+        <textarea class="reply-textarea" id="reply-textarea" placeholder="Write your reply here..."></textarea>
+        
+        <!-- Image preview (hidden by default) -->
+        <div class="image-preview hidden" id="image-preview">
+            <div class="preview-container">
+                <img src="" alt="Preview" class="preview-image" id="preview-image">
+                <button class="remove-image" id="remove-image" onclick="removeImage()">
+                    ✖️ Remove
+                </button>
+            </div>
+        </div>
+        
+        <div class="form-actions">
+            <!-- Upload button -->
+            <label for="image-input" class="upload-button" id="upload-button">
+                📸 Upload Image
+            </label>
+            <input type="file" id="image-input" accept="image/*" class="hidden" onchange="previewImage(event)">
+            
+            <!-- Submit button -->
+            <button class="submit-button" onclick="postReply()">Post Reply</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+    <script>
+        // Poll functionality
+        const pollCheckboxes = document.querySelectorAll('.poll-checkbox');
+        const voteButton = document.getElementById('vote-button');
+        
+        // Enable vote button when at least one option is selected
+        pollCheckboxes.forEach(checkbox => {
+            checkbox.addEventListener('change', () => {
+                const selectedOptions = document.querySelectorAll('.poll-checkbox:checked');
+                voteButton.disabled = selectedOptions.length === 0;
+            });
+        });
+        
+        // Handle vote submission
+        voteButton.addEventListener('click', () => {
+            const selectedOptions = Array.from(document.querySelectorAll('.poll-checkbox:checked'))
+                .map(checkbox => checkbox.value);
+            
+            // In a real app, you would send this to the server
+            alert(`You voted for option(s): ${selectedOptions.join(', ')}`);
+            
+            // Disable checkboxes and button after voting
+            pollCheckboxes.forEach(checkbox => {
+                checkbox.disabled = true;
+            });
+            voteButton.disabled = true;
+            voteButton.textContent = 'Vote Submitted';
+        });
+        
+        // Image upload functionality
+        const uploadButton = document.getElementById('upload-button');
+        const imageInput = document.getElementById('image-input');
+        const imagePreview = document.getElementById('image-preview');
+        const previewImage = document.getElementById('preview-image');
+        const removeImageButton = document.getElementById('remove-image');
+        
+        // Trigger file input when upload button is clicked
+        uploadButton.addEventListener('click', () => {
+            imageInput.click();
+        });
+        
+        // Display image preview when file is selected
+        imageInput.addEventListener('change', (event) => {
+            const file = event.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = (e) => {
+                    previewImage.src = e.target.result;
+                    imagePreview.classList.remove('hidden');
+                };
+                reader.readAsDataURL(file);
+            }
+        });
+        
+        // Remove image preview
+        removeImageButton.addEventListener('click', () => {
+            previewImage.src = '';
+            imagePreview.classList.add('hidden');
+            imageInput.value = '';
+        });
+        // Initial Votes and Total Count
+let votesFake = 65;
+let votesNotFake = 35;
+let totalVotes = 100;
+
+const pollOptions = document.querySelectorAll('.poll-radio');
+
+// Enable Submit Button when a Poll Option is Selected
+pollOptions.forEach(option => {
+    option.addEventListener('change', () => {
+        voteButton.disabled = false;
+    });
+});
+
+// Handle Vote Submission
+voteButton.addEventListener('click', () => {
+    const selectedOption = document.querySelector('input[name="poll-option"]:checked').value;
+
+    // Increase respective vote count
+    if (selectedOption === 'fake') {
+        votesFake++;
+    } else if (selectedOption === 'not-fake') {
+        votesNotFake++;
+    }
+
+    // Increase total votes
+    totalVotes++;
+
+    // Calculate Percentages
+    const percentFake = ((votesFake / totalVotes) * 100).toFixed(1);
+    const percentNotFake = ((votesNotFake / totalVotes) * 100).toFixed(1);
+
+    // Update Vote Counts and Percentages
+    document.getElementById('votes-fake').innerText = `${votesFake} votes`;
+    document.getElementById('votes-not-fake').innerText = `${votesNotFake} votes`;
+    document.getElementById('percent-fake').innerText = `${percentFake}%`;
+    document.getElementById('percent-not-fake').innerText = `${percentNotFake}%`;
+
+    // Update Progress Bars
+    document.getElementById('progress-fake').style.width = `${percentFake}%`;
+    document.getElementById('progress-not-fake').style.width = `${percentNotFake}%`;
+
+    // Update Total Votes
+    document.getElementById('total-votes').innerText = totalVotes;
+
+    // Disable Button After Voting
+    voteButton.disabled = true;
+
+    alert('Your vote has been submitted successfully!');
+});
+
+    </script>
+</body>
+</html>

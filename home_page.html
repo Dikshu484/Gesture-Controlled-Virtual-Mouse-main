@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cybersecurity Forum</title>
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    /* Global Styles */
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background-color: #f3f4f6;
+  color: #333;
+}
+
+.container {
+  width: 90%;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* Header Styles */
+.header {
+  background-color: #fff;
+  padding: 1rem 0;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+.header-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.logo {
+  font-size: 1.8rem;
+  font-weight: bold;
+  color: #2563eb;
+}
+.nav-link {
+  margin-left: 1rem;
+  color: #4b5563;
+  text-decoration: none;
+}
+.nav-link:hover {
+  color: #2563eb;
+}
+
+/* Hero Section */
+.hero {
+  background-color: #2563eb;
+  color: white;
+  text-align: center;
+  padding: 4rem 1rem;
+}
+.hero-title {
+  font-size: 2.5rem;
+  margin-bottom: 0.5rem;
+}
+.hero-text {
+  font-size: 1.2rem;
+}
+
+/* Main Content */
+.main-content {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2rem;
+  padding: 2rem 0;
+}
+@media (min-width: 768px) {
+  .main-content {
+    grid-template-columns: 1fr 2fr;
+  }
+}
+.section-title {
+  font-size: 1.5rem;
+  margin-bottom: 1rem;
+}
+
+/* Footer */
+.footer {
+  background-color: #1f2937;
+  color: white;
+  text-align: center;
+  padding: 1rem 0;
+  margin-top: 2rem;
+}
+
+  </style>
+</head>
+<body>
+  <!-- Header Section -->
+  <header class="header">
+    <div class="container header-content">
+      <h1 class="logo">Cybersecurity Forum</h1>
+      <nav class="nav">
+        <a href="/fraud-alerts.html" class="nav-link">Fraud Alerts</a>
+        <a href="/report-fraud.html" class="nav-link">Report Fraud</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <h2 class="hero-title">Stay Safe. Stay Informed.</h2>
+    <p class="hero-text">Explore fraud alerts, report suspicious activity, and engage with the community.</p>
+  </section>
+
+  <!-- Main Content Section -->
+  <main class="container main-content">
+    <!-- Forum Categories -->
+    <section class="categories">
+      <h3 class="section-title">Forum Categories</h3>
+      <div id="forum-categories"></div>
+    </section>
+
+    <!-- Recent Threads -->
+    <section class="threads">
+      <h3 class="section-title">Recent Threads</h3>
+      <div id="recent-threads"></div>
+    </section>
+  </main>
+
+  <!-- Footer Section -->
+  <footer class="footer">
+    <p>&copy; 2025 Cybersecurity Forum. All rights reserved.</p>
+  </footer>
+
+  <script src="script.js">// Dummy data for categories and threads
+    const categories = [
+      { name: 'Phishing', link: '#' },
+      { name: 'Online Scams', link: '#' },
+      { name: 'Cybersecurity Tips', link: '#' },
+      { name: 'Data Privacy', link: '#' }
+    ];
+    
+    const threads = [
+      { title: 'Beware of new phishing emails', date: 'March 10, 2025' },
+      { title: 'How to secure your online transactions', date: 'March 8, 2025' },
+      { title: 'Latest data breach insights', date: 'March 5, 2025' }
+    ];
+    
+    // Render forum categories
+    const forumCategories = document.getElementById('forum-categories');
+    categories.forEach(category => {
+      const link = document.createElement('a');
+      link.href = category.link;
+      link.className = 'nav-link block mb-2';
+      link.innerText = category.name;
+      forumCategories.appendChild(link);
+    });
+    
+    // Render recent threads
+    const recentThreads = document.getElementById('recent-threads');
+    threads.forEach(thread => {
+      const threadDiv = document.createElement('div');
+      threadDiv.className = 'bg-white p-4 rounded shadow mb-2';
+      threadDiv.innerHTML = `
+        <h4 class="text-lg font-semibold">${thread.title}</h4>
+        <p class="text-sm text-gray-500">${thread.date}</p>
+      `;
+      recentThreads.appendChild(threadDiv);
+    });
+    </script>
+</body>
+</html>

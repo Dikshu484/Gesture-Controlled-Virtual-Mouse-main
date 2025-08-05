@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" type="text/css" href="{{ url_for('static', filename='styles.css') }}">
+    <title>CyberGuard - Cybersecurity Education Platform</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background-color: #1b1b1b;
+            color: #fff;
+        }
+
+        .container {
+            display: flex;
+            height: 100vh;
+        }
+
+        .sidebar {
+            width: 250px;
+            background-color: #121212;
+            padding: 20px;
+            border-right: 2px solid #333;
+        }
+
+        .user-section {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #333;
+        }
+
+        .user-section img {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+        }
+
+        .user-info h2 {
+            margin: 0;
+            color: #f1f1f1;
+            font-size: 18px;
+        }
+
+        .role {
+            margin-top: 4px;
+            color: #b0b0b0;
+            font-size: 14px;
+        }
+
+        .sidebar ul {
+            list-style-type: none;
+            padding: 0;
+        }
+
+        .sidebar li {
+            padding: 12px;
+            color: #ddd;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            border-radius: 8px;
+            margin-bottom: 8px;
+            transition: background-color 0.3s ease;
+        }
+
+        .sidebar li img {
+            width: 20px;
+            height: 20px;
+        }
+
+        .sidebar li.active,
+        .sidebar li:hover {
+            background-color: #333333;
+            color: #fff;
+        }
+
+        .main-content {
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            background-color: #1e1e1e;
+        }
+
+        .header {
+            padding: 20px;
+            background-color: #292929;
+            text-align: center;
+            font-size: 18px;
+            border-bottom: 2px solid #444;
+        }
+
+        .chat-section {
+            flex-grow: 1;
+            padding: 20px;
+            overflow-y: auto;
+        }
+
+        .chat-box {
+            background-color: #2a2a2a;
+            padding: 15px;
+            border-radius: 12px;
+            height: 65%;
+            overflow-y: auto;
+            margin-bottom: 20px;
+            border: 1px solid #444;
+        }
+
+        .message {
+            padding: 10px;
+            margin: 5px 0;
+            border-radius: 8px;
+            max-width: 70%;
+        }
+
+        .bot-message {
+            background-color: #424242;
+            color: #cfd8dc;
+            align-self: flex-start;
+            border: 1px solid #616161;
+        }
+
+        .user-message {
+            background-color: #333;
+            color: #e0e0e0;
+            align-self: flex-end;
+            border: 1px solid #757575;
+        }
+
+        .input-area {
+            display: flex;
+            gap: 10px;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            border-radius: 8px;
+            border: 1px solid #555;
+            background-color: #1e1e1e;
+            color: #fff;
+        }
+
+        button {
+            padding: 12px 15px;
+            background-color: #333;
+            color: #fff;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: background-color 0.3s;
+        }
+
+        button:hover {
+            background-color: #444;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <div class="sidebar">
+            <!-- Guest User Section with Image -->
+            <div class="user-section">
+                <img src="user icon.png" alt="Guest User" />
+                <div class="user-info">
+                    <h2>Guest User</h2>
+                   <!-- <p class="role">Explore our features</p> -->
+                </div>
+            </div>
+
+            <!-- Feature List -->
+            <ul>
+                <li class="active">
+                    <img src="chat_icon.png" alt="Chat" />
+                    AI Chatbot
+                </li>
+                <li>
+                    <img src="VR_icon.png" alt="VR" />
+                    VR Learning
+                </li>
+                <li>
+                    <img src="game_icon.jpg" alt="Game" />
+                    Gamified Learning
+                </li>
+            </ul>
+        </div>
+
+        <div class="main-content">
+            <div class="header">
+                <h1>CyberGuard - Cybersecurity Education Platform</h1>
+            </div>
+
+            <div class="chat-section">
+                <h2>AI Cybersecurity Assistant</h2>
+                <p>Ask questions about cybercrimes, cyberlaws, and security solutions.</p>
+
+                <div class="chat-box">
+                    <div class="message bot-message">
+                        Welcome to CyberGuard! I can help you with information about cybercrimes, cyberlaws, and
+                        security solutions. How can I assist you today?
+                    </div>
+                </div>
+
+                <div class="input-area">
+                    <input type="text" id="user-input" placeholder="Ask about cybercrime, laws, or security..." />
+                    <button onclick="sendMessage()">➤</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function sendMessage() {
+            var userInput = document.getElementById("user-input").value;
+            if (userInput.trim() === "") return;
+
+            var chatBox = document.querySelector(".chat-box");
+            var userMessage = `<div class="message user-message">${userInput}</div>`;
+            chatBox.innerHTML += userMessage;
+
+            fetch("/get_response", {
+                method: "POST",
+                body: new URLSearchParams({ "user_input": userInput }),
+                headers: { "Content-Type": "application/x-www-form-urlencoded" }
+            })
+                .then(response => response.json())
+                .then(data => {
+                    var botMessage = `<div class="message bot-message">${data.response}</div>`;
+                    chatBox.innerHTML += botMessage;
+                    document.getElementById("user-input").value = "";
+                    chatBox.scrollTop = chatBox.scrollHeight;
+                });
+        }
+    </script>
+</body>
+
+</html>

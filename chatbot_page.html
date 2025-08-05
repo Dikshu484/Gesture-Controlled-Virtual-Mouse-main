@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CyberGuard AI Assistant</title>
+ <style>
+    /* Basic Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background-color: #0d0d0d;
+  display: flex;
+  height: 100vh;
+}
+
+/* Main Container */
+.app-container {
+  display: flex;
+  width: 100%;
+}
+
+/* Sidebar */
+.sidebar {
+  width: 300px;
+  background-color: #121212;
+  color: white;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+}
+
+.app-title {
+  font-size: 24px;
+  color: #6f42c1;
+  margin-bottom: 20px;
+}
+
+.profile-section {
+  text-align: center;
+}
+
+.user-avatar {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  margin-bottom: 10px;
+}
+
+.user-name {
+  font-size: 18px;
+  margin: 5px 0;
+}
+
+.user-role {
+  font-size: 14px;
+  color: #aaa;
+}
+
+.progress-section {
+  margin-top: 20px;
+}
+
+.progress-bar {
+  background-color: #333;
+  border-radius: 12px;
+  height: 8px;
+  width: 100%;
+  margin-top: 5px;
+}
+
+.progress-fill {
+  height: 100%;
+  background-color: #4caf50;
+  border-radius: 12px;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.stat-item {
+  background-color: #1a1a1a;
+  padding: 10px;
+  border-radius: 8px;
+  text-align: center;
+}
+
+.stat-item p {
+  font-size: 16px;
+  font-weight: bold;
+  color: #fff;
+}
+
+.stat-item span {
+  font-size: 12px;
+  color: #aaa;
+}
+
+/* Chat Container */
+.chat-container {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  background-color: #1e1e1e;
+}
+
+/* Chat Header */
+.chat-header {
+  display: flex;
+  align-items: center;
+  padding: 12px;
+  background-color: #333;
+  border-bottom: 1px solid #444;
+}
+
+.back-btn {
+  background: none;
+  border: none;
+  margin-right: 8px;
+  cursor: pointer;
+}
+
+.back-btn img {
+  width: 20px;
+  height: 20px;
+}
+
+.bot-info {
+  display: flex;
+  align-items: center;
+}
+
+.bot-avatar {
+  width: 32px;
+  height: 32px;
+  margin-right: 8px;
+  border-radius: 50%;
+}
+
+.bot-title {
+  font-size: 16px;
+  font-weight: bold;
+  color: white;
+}
+
+/* Chat Content */
+.chat-content {
+  flex: 1;
+  overflow-y: auto;
+  padding: 12px;
+  background-color: #1e1e1e;
+}
+
+/* Messages */
+.message {
+  display: flex;
+  align-items: flex-start;
+  margin-bottom: 12px;
+}
+
+.message.assistant {
+  justify-content: flex-start;
+}
+
+.message.user {
+  justify-content: flex-end;
+}
+
+.message-content {
+  max-width: 70%;
+  padding: 10px 12px;
+  border-radius: 8px;
+  font-size: 14px;
+  position: relative;
+}
+
+.assistant .message-content {
+  background-color: #333;
+  color: white;
+}
+
+.user .message-content {
+  background-color: #4a90e2;
+  color: white;
+}
+
+/* Chat Footer */
+.chat-footer {
+  padding: 12px;
+  border-top: 1px solid #444;
+  background-color: #333;
+}
+
+#chat-form {
+  display: flex;
+  gap: 8px;
+}
+
+#user-input {
+  flex: 1;
+  padding: 10px;
+  border: 1px solid #555;
+  background-color: #222;
+  color: white;
+  border-radius: 8px;
+}
+
+#send-btn {
+  background-color: #4a90e2;
+  border: none;
+  padding: 8px 12px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+#send-btn img {
+  width: 20px;
+  height: 20px;
+}
+
+ </style>
+  <script>
+
+    // DOM Elements
+const chatContent = document.getElementById("chat-content");
+const chatForm = document.getElementById("chat-form");
+const userInput = document.getElementById("user-input");
+
+// Initial welcome message
+const initialMessage = {
+  id: "1",
+  content: "Hello! I'm your CyberGuard AI assistant. How can I help you with cybersecurity today?",
+  role: "assistant",
+};
+addMessage(initialMessage);
+
+// Handle form submission
+chatForm.addEventListener("submit", (e) => {
+  e.preventDefault();
+  const input = userInput.value.trim();
+  if (!input) return;
+
+  // Add user's message
+  const userMessage = {
+    id: Date.now().toString(),
+    content: input,
+    role: "user",
+  };
+  addMessage(userMessage);
+  userInput.value = "";
+
+  // Simulate AI response
+  setTimeout(() => {
+    const botResponse = generateBotResponse(input.toLowerCase());
+    addMessage(botResponse);
+  }, 1000);
+});
+
+// Add a message to the chat
+function addMessage(message) {
+  const messageElement = document.createElement("div");
+  messageElement.classList.add("message", message.role);
+
+  const messageContent = document.createElement("div");
+  messageContent.classList.add("message-content");
+  messageContent.textContent = message.content;
+
+  messageElement.appendChild(messageContent);
+  chatContent.appendChild(messageElement);
+  chatContent.scrollTop = chatContent.scrollHeight;
+}
+
+// Generate AI Response
+function generateBotResponse(input) {
+  let response = "";
+
+  if (input.includes("phishing")) {
+    response = "Phishing is a cybercrime where attackers disguise themselves to steal sensitive information.";
+  } else if (input.includes("ransomware")) {
+    response = "Ransomware encrypts files and demands payment for decryption. Regular backups are key!";
+  } else if (input.includes("law") || input.includes("legal")) {
+    response = "Cybercrime laws vary globally. In India, the IT Act 2000 governs most cyber offenses.";
+  } else {
+    response = "I'm here to help with cybercrime, cybersecurity, and related inquiries. How can I assist you today?";
+  }
+
+  return {
+    id: Date.now().toString(),
+    content: response,
+    role: "assistant",
+  };
+}
+
+// Handle back button
+function goBack() {
+  window.history.back();
+}
+
+  </script>
+</head>
+
+<body>
+  <div class="app-container">
+    <!-- Sidebar Section -->
+    <div class="sidebar">
+      <div class="profile-section">
+        <h2 class="app-title">CyberGuard</h2>
+        <div class="profile-info">
+          <img src="user-avatar.png" alt="John Doe" class="user-avatar" />
+          <h3 class="user-name">John Doe</h3>
+          <p class="user-role">Cybersecurity Enthusiast</p>
+        </div>
+        <div class="progress-section">
+          <p>Progress</p>
+          <div class="progress-bar">
+            <div class="progress-fill" style="width: 65%"></div>
+          </div>
+          <span>65%</span>
+        </div>
+        <div class="stats">
+          <div class="stat-item">
+            <p>12</p>
+            <span>Modules</span>
+          </div>
+          <div class="stat-item">
+            <p>850</p>
+            <span>Points</span>
+          </div>
+          <div class="stat-item">
+            <p>8</p>
+            <span>Badges</span>
+          </div>
+          <div class="stat-item">
+            <p>4</p>
+            <span>Rank</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Chat Container -->
+    <div class="chat-container">
+      <!-- Chat Header -->
+      <div class="chat-header">
+        <button class="back-btn" onclick="goBack()">
+          <img src="arrow-left.svg" alt="Back" />
+        </button>
+        <div class="bot-info">
+          <img src="bot-icon.svg" alt="Bot" class="bot-avatar" />
+          <span class="bot-title">CyberGuard AI Assistant</span>
+        </div>
+      </div>
+
+      <!-- Chat Messages -->
+      <div id="chat-content" class="chat-content"></div>
+
+      <!-- Chat Input -->
+      <div class="chat-footer">
+        <form id="chat-form">
+          <input type="text" id="user-input" placeholder="Ask about cybercrimes, laws, or security..." />
+          <button type="submit" id="send-btn">
+            <img src="send-icon.svg" alt="Send" />
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+</body>
+
+</html>

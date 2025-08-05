@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Travzi - Get in Touch</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          animation: {
+            fadeIn: "fadeIn 1.5s ease-out",
+            bounceIn: "bounceIn 1s ease-out"
+          },
+          keyframes: {
+            fadeIn: {
+              from: { opacity: 0 },
+              to: { opacity: 1 }
+            },
+            bounceIn: {
+              '0%': { transform: 'scale(0.5)', opacity: '0' },
+              '60%': { transform: 'scale(1.05)', opacity: '1' },
+              '100%': { transform: 'scale(1)', opacity: '1' }
+            }
+          }
+        }
+      }
+    }
+  </script>
+</head>
+
+<body class="bg-gradient-to-b from-blue-50 to-white font-sans">
+  <!-- Navbar -->
+  <nav class="flex justify-between items-center px-6 py-4 bg-white shadow-md sticky top-0 z-50">
+    <div class="flex items-center gap-2">
+      <img src="https://img.icons8.com/ios-filled/50/000000/airplane-take-off.png" alt="logo" class="w-6 h-6">
+      <h1 class="text-xl font-bold text-blue-800">Travzi</h1>
+    </div>
+    <div class="flex gap-4">
+      <button class="px-4 py-2 text-blue-700 font-medium hover:underline">Sign In</button>
+      <button class="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700">Plan Your Trip</button>
+    </div>
+  </nav>
+
+  <!-- Header Section -->
+  <section class="text-center mt-10 px-4 animate-fadeIn">
+    <h2 class="text-4xl font-bold text-blue-900 mb-4">Get in Touch</h2>
+    <p class="text-gray-700 max-w-2xl mx-auto">Have questions or need help with your travel plans? Reach out to the Travzi team, and we’ll get back to you as soon as possible.</p>
+  </section>
+
+  <!-- Contact Cards -->
+  <section class="grid grid-cols-1 md:grid-cols-4 gap-8 max-w-6xl mx-auto px-6 py-12 text-center animate-bounceIn">
+    <!-- Email -->
+    <div class="flex flex-col items-center">
+      <img src="https://img.icons8.com/ios-filled/50/1E40AF/email.png" class="mb-4 w-10 h-10">
+      <h3 class="text-lg font-semibold text-blue-800">Email Us</h3>
+      <p class="text-gray-600 text-sm">Send us your inquiries or support requests.</p>
+      <a href="mailto:sakibmulla0209@gmail.com" class="text-blue-600 mt-2 hover:underline">sakibmulla0209@gmail.com</a>
+    </div>
+
+    <!-- Call -->
+    <div class="flex flex-col items-center">
+      <img src="https://img.icons8.com/ios-filled/50/1E40AF/phone.png" class="mb-4 w-10 h-10">
+      <h3 class="text-lg font-semibold text-blue-800">Call Us</h3>
+      <p class="text-gray-600 text-sm">Reach us for immediate assistance.</p>
+      <a href="tel:+918530854866" class="text-blue-600 mt-2 hover:underline">+91 8530854866</a>
+    </div>
+
+    <!-- WhatsApp -->
+    <div class="flex flex-col items-center">
+      <img src="https://img.icons8.com/ios-filled/50/1E40AF/whatsapp.png" class="mb-4 w-10 h-10">
+      <h3 class="text-lg font-semibold text-blue-800">WhatsApp Us</h3>
+      <p class="text-gray-600 text-sm">Message us for quick support via WhatsApp.</p>
+      <a href="https://wa.me/918530854866" class="text-blue-600 mt-2 hover:underline">+91 8530854866</a>
+    </div>
+
+    <!-- Visit -->
+    <div class="flex flex-col items-center">
+      <img src="https://img.icons8.com/ios-filled/50/1E40AF/marker.png" class="mb-4 w-10 h-10">
+      <h3 class="text-lg font-semibold text-blue-800">Visit Us</h3>
+      <p class="text-gray-600 text-sm">Travzi HQ, Mumbai, India</p>
+    </div>
+  </section>
+
+  <!-- CTA Section -->
+  <section class="text-center pb-16 animate-fadeIn">
+    <h2 class="text-2xl font-bold text-blue-800 mb-4">Ready to Plan?</h2>
+    <p class="text-gray-700 mb-6">Start your next adventure with Travzi’s AI-powered travel planning.</p>
+    <button class="bg-blue-600 text-white px-6 py-2 rounded hover:bg-blue-700 transition">Plan Your Trip</button>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-blue-900 text-white text-sm flex justify-between items-center px-6 py-4">
+    <div class="flex items-center gap-2">
+      <img src="https://img.icons8.com/ios-filled/50/ffffff/airplane-take-off.png" alt="logo" class="w-4 h-4">
+      <p>Travzi © 2025</p>
+    </div>
+    <div class="space-x-4">
+      <a href="#" class="hover:underline">About</a>
+      <a href="#" class="hover:underline">Contact</a>
+    </div>
+  </footer>
+</body>
+
+</html>

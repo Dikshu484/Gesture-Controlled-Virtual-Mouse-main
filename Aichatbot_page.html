@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Chatbot</title>
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
+  />
+  <style>
+    /* General Styles */
+body {
+  margin: 0;
+  padding: 0;
+  font-family: Arial, sans-serif;
+  background-color: #f9fafb;
+}
+
+/* Chat Container */
+.chat-container {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  background-color: #fff;
+  color: #333;
+}
+
+/* Header */
+.chat-header {
+  display: flex;
+  justify-content: space-between;
+  padding: 16px 32px;
+  border-bottom: 1px solid #e5e7eb;
+  background-color: #fff;
+}
+
+.header-left,
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+/* Buttons */
+.btn-header,
+.btn-outline,
+.btn-primary {
+  padding: 8px 16px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.btn-header {
+  background-color: transparent;
+  color: #333;
+  border: none;
+}
+
+.btn-outline {
+  background-color: #fff;
+  color: #333;
+  border: 1px solid #d1d5db;
+}
+
+.btn-outline:hover {
+  background-color: #f3f4f6;
+}
+
+.btn-primary {
+  background-color: #333;
+  color: #fff;
+}
+
+.btn-primary:hover {
+  background-color: #1f2937;
+}
+
+/* Main Content */
+.chat-main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 32px 16px;
+  text-align: center;
+}
+
+.title {
+  font-size: 28px;
+  margin-bottom: 24px;
+}
+
+/* Input Box */
+.input-container {
+  width: 100%;
+  max-width: 600px;
+  margin-bottom: 24px;
+}
+
+.input-box {
+  border: 1px solid #d1d5db;
+  border-radius: 12px;
+  overflow: hidden;
+  background-color: #f9fafb;
+}
+
+.chat-input {
+  width: 100%;
+  padding: 12px 16px;
+  border: none;
+  outline: none;
+  background-color: transparent;
+  font-size: 16px;
+}
+
+/* Input Actions */
+.input-actions {
+  display: flex;
+  justify-content: space-between;
+  padding: 12px;
+  border-top: 1px solid #e5e7eb;
+  background-color: #f9fafb;
+}
+
+.action-btn,
+.voice-btn {
+  background-color: transparent;
+  color: #555;
+  border: none;
+  padding: 8px 12px;
+  cursor: pointer;
+  border-radius: 8px;
+}
+
+.action-btn:hover,
+.voice-btn:hover {
+  background-color: #f3f4f6;
+}
+
+/* Quick Actions */
+.quick-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  justify-content: center;
+}
+
+.quick-btn {
+  padding: 10px 16px;
+  background-color: #fff;
+  border: 1px solid #d1d5db;
+  border-radius: 24px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.quick-btn:hover {
+  background-color: #f3f4f6;
+}
+
+/* Quick Icon Colors */
+.text-yellow {
+  color: #f59e0b;
+}
+.text-orange {
+  color: #fb923c;
+}
+.text-blue {
+  color: #3b82f6;
+}
+.text-purple {
+  color: #a855f7;
+}
+
+/* Footer */
+.chat-footer {
+  padding: 16px;
+  text-align: center;
+  font-size: 14px;
+  color: #6b7280;
+  background-color: #f9fafb;
+}
+
+.link {
+  color: #333;
+  text-decoration: underline;
+}
+
+  </style>
+</head>
+<body>
+  <!-- Chat Interface Container -->
+  <div class="chat-container">
+    <!-- Header Section -->
+    <header class="chat-header">
+      <div class="header-left">
+        <button class="btn-header">
+          Digbodh<i class="fas fa-chevron-down"></i>
+        </button>
+      </div>
+      
+    </header>
+
+    <!-- Main Content -->
+    <main class="chat-main">
+      <h1 class="title">What can I help with?</h1>
+
+      <!-- Input Box -->
+      <div class="input-container">
+        <div class="input-box">
+          <input
+            type="text"
+            id="userInput"
+            placeholder="Ask anything"
+            class="chat-input"
+          />
+        </div>
+
+        <!-- Input Actions -->
+        <div class="input-actions">
+          <button class="action-btn">
+            <i class="fas fa-paperclip"></i> Attach
+          </button>
+          <button class="action-btn">
+            <i class="fas fa-search"></i> Search
+          </button>
+          <button class="action-btn">
+            <i class="fas fa-brain"></i> Reason
+          </button>
+          <button class="voice-btn">
+            <i class="fas fa-microphone"></i> Voice
+          </button>
+        </div>
+      </div>
+
+      <!-- Quick Actions -->
+      <div class="quick-actions">
+        <button class="quick-btn">
+          <i class="fas fa-lightbulb text-yellow"></i> Brainstorm
+        </button>
+        <button class="quick-btn">
+          <i class="fas fa-file-alt text-orange"></i> Summarize text
+        </button>
+        <button class="quick-btn">
+          <i class="fas fa-chart-bar text-blue"></i> Analyze data
+        </button>
+        <button class="quick-btn">
+          <i class="fas fa-pen text-purple"></i> Help me write
+        </button>
+        <button class="quick-btn">More</button>
+      </div>
+    </main>
+
+    <!-- Footer Section -->
+    <footer class="chat-footer">
+      <p>
+        
+        <a href="#" class="link">Terms</a> and have read our
+        <a href="#" class="link">Privacy Policy</a>.
+      </p>
+    </footer>
+  </div>
+
+  <script>
+    // Handle input interactions
+const userInput = document.getElementById("userInput");
+
+// Button Actions
+document.querySelectorAll(".action-btn").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    alert(`You clicked: ${btn.innerText}`);
+  });
+});
+
+// Voice Button Action
+document.querySelector(".voice-btn").addEventListener("click", () => {
+  alert("Voice feature coming soon!");
+});
+
+// Quick Actions Click
+document.querySelectorAll(".quick-btn").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    alert(`Quick action: ${btn.innerText}`);
+  });
+});
+
+// Handle user input submission
+userInput.addEventListener("keypress", (e) => {
+  if (e.key === "Enter") {
+    alert(`You asked: ${userInput.value}`);
+    userInput.value = "";
+  }
+});
+
+  </script>
+</body>
+</html>
